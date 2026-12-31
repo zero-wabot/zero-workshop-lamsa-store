@@ -8,7 +8,7 @@
   function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function ph(p){ return '<div class="z-ph"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8Z"/><path d="M8.5 9V6.6a3.5 3.5 0 0 1 7 0V9"/></svg></div>'; }
   function imgHtml(p){ var s = String(p.img || '');
-    return '<div class="z-ph" style="background:' + (s || 'linear-gradient(135deg,#1d2436,#0f1422)') + '"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8Z"/><path d="M8.5 9V6.6a3.5 3.5 0 0 1 7 0V9"/></svg></div>'; },
+    return '<div class="z-ph" style="background:' + (s || 'linear-gradient(135deg,#1d2436,#0f1422)') + '"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8Z"/><path d="M8.5 9V6.6a3.5 3.5 0 0 1 7 0V9"/></svg></div>';
     return '<div class="z-ph" style="background:' + (s || 'linear-gradient(135deg,#1d2436,#0f1422)') + '"><span>' + String(p.name || '?').charAt(0) + '</span></div>'; }
   function catList(){ var out = ['all'], seen = {}; P.forEach(function(p){ var c = String(p.cat || '').trim(); if (c && !seen[c]) { seen[c] = 1; out.push(c); } }); return out; }
   function renderCats(){ var box = document.getElementById('zcats'); if (!box) return; box.innerHTML = '';
