@@ -21,9 +21,12 @@
     list.forEach(function(p, i){ var card = el('article', 'z-card'); card.setAttribute('data-id', String(p.id || i));
       card.innerHTML = imgHtml(p) + '<div class="z-body"><h3 class="z-name">' + String(p.name || '') + '</h3>' +
         (p.desc ? '<p class="z-desc">' + String(p.desc) + '</p>' : '') +
-        '<div class="z-row"><span class="z-price">' + money(p.price) + '</span>' +
-        '<button class="z-add" type="button">أضف للسلة</button></div></div>';
-      card.querySelector('.z-add').onclick = function(){ add(p); };
+        (Number(p.price) > 0
+          ? '<div class="z-row"><span class="z-price">' + money(p.price) + '</span><button class="z-add" type="button">أضف للسلة</button></div>'
+          : '<div class="z-row">' + (p.link ? '<a class="z-add" href="' + String(p.link) + '" target="_blank" rel="noopener">شوف المشروع</a>' : '') + '</div>') +
+        '</div></div>';
+      var addB = card.querySelector('button.z-add');
+      if (addB) addB.onclick = function(){ add(p); };
       box.appendChild(card); }); }
   function count(){ var n = 0; cart.forEach(function(x){ n += x.qty; }); return n; }
   function total(){ var t = 0; cart.forEach(function(x){ t += x.qty * x.price; }); return t; }
@@ -62,6 +65,7 @@
     document.getElementById('zx').onclick = function(){ openCart(false); };
     document.getElementById('zorder').onclick = function(){ if (!cart.length) return;
       var url = wa(orderText()); window.__zOrderUrl = url; window.open(url, '_blank'); };
+    if (!P.some(function(p){ return Number(p.price) > 0; })) { var b0 = document.getElementById('zbtn'); if (b0) b0.style.display = 'none'; }
     var f = document.getElementById('contactForm');
     if (f) f.addEventListener('submit', function(ev){ ev.preventDefault();
       var g = function(n){ var e = f.querySelector('[name="' + n + '"]'); return e ? String(e.value || '').trim() : ''; };
@@ -92,8 +96,11 @@
       '.z-ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1d2436,#0f1422);color:rgba(255,255,255,.72)}' +
       '.z-card .z-body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}' +
       '.z-card .z-name{margin:0;font-size:15px}.z-card .z-desc{margin:0;font-size:13px;color:#666;line-height:1.6}' +
-      '.z-card .z-row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}' +
-      '.z-card .z-price{font-weight:800}.z-card .z-add{border:0;border-radius:10px;background:#111;color:#fff;padding:9px 12px;font-size:13px;cursor:pointer}' +
+      '.z-card .z-row{margin-top:auto;display:block}' +
+      '.z-card .z-row>*{display:block;width:100%}' +
+      '.z-card .z-price{white-space:nowrap}' +
+      '.z-card .z-add{margin-top:8px;white-space:nowrap;text-align:center}' +
+      '.z-card .z-price{font-weight:800}.z-card .z-add{border:0;border-radius:10px;background:#111;color:#fff;padding:10px 12px;font-size:13px;cursor:pointer;text-decoration:none}' +
       '.z-empty{color:#888;font-size:14px}' +
       '#zcats{display:flex;gap:8px;overflow:auto;padding:4px 0}#zcats .z-cat{border:1px solid #ddd;background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;white-space:nowrap}' +
       '#zcats .z-cat.on{background:#111;color:#fff;border-color:#111}' +
