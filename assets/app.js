@@ -85,7 +85,7 @@
       '#zcart .z-tot{display:flex;justify-content:space-between;font-size:17px;margin-bottom:10px}' +
       '#zorder{width:100%;padding:14px;border:0;border-radius:12px;background:#25D366;color:#08301a;font-size:17px;font-weight:700;cursor:pointer}' +
       '#zorder:disabled{opacity:.4}' +
-      '#ztoast{position:fixed;inset-inline:16px;bottom:84px;background:#111;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;z-index:9600;text-align:center}' +
+      '#ztoast{position:fixed;inset-inline:16px;top:calc(14px + env(safe-area-inset-top));bottom:auto;background:#111;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;z-index:9600;text-align:center;pointer-events:none}' +
       '#ztoast.on{opacity:1}' +
       '.z-card{overflow:hidden;border-radius:14px;background:#fff;border:1px solid #eee;display:flex;flex-direction:column}' +
       '.z-card img,.z-card .z-ph{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}' +
